@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction Ratings</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/crackwits-emblem.gif">
+<style>
+  @font-face { font-family: "URW Geometric"; src: url("assets/fonts/URWGeometricRegular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "URW Geometric"; src: url("assets/fonts/URWGeometricMedium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+  :root { --ink: #232122; --paper: #f7f7f5; --mute: #b9bcc4; --line: rgba(247, 247, 245, .14); --chip: rgba(247, 247, 245, .06); --ease: cubic-bezier(.22, 1, .36, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font-family: "URW Geometric", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 62px) 80px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header img { width: 150px; }
+  header a { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 64px 0 18px; }
+  h1 { margin: 0; font-weight: 400; font-size: clamp(40px, 6vw, 84px); line-height: 1.02; letter-spacing: -.05em; }
+  .sub { color: var(--mute); margin: 18px 0 0; }
+  .gate { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .gate[hidden] { display: none; }
+  .gate input { font: inherit; color: var(--paper); background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 0 20px; height: 46px; min-width: 280px; }
+  button { font: inherit; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; height: 46px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--paper); background: var(--paper); color: var(--ink); cursor: pointer; }
+  .err { color: #ff8a80; font-size: 14px; margin-top: 12px; }
+  .grid { margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--chip); display: flex; flex-direction: column; gap: 14px; }
+  .card.is-top { border-color: var(--paper); }
+  .card .n { font-size: 11px; letter-spacing: .14em; color: var(--mute); }
+  .card h2 { margin: -6px 0 0; font-weight: 400; font-size: 22px; letter-spacing: -.03em; }
+  .avg { font-size: 56px; letter-spacing: -.05em; line-height: 1; }
+  .avg small { font-size: 16px; color: var(--mute); letter-spacing: 0; margin-left: 4px; }
+  .meta { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+  .dist { display: grid; gap: 5px; }
+  .dist div { display: grid; grid-template-columns: 14px 1fr 22px; align-items: center; gap: 8px; font-size: 11px; color: var(--mute); }
+  .dist span.bar { height: 8px; background: rgba(247, 247, 245, .08); }
+  .dist span.bar i { display: block; height: 100%; background: var(--paper); }
+  .fav { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; }
+  .fav b { font-weight: 400; font-size: 28px; letter-spacing: -.03em; }
+  h3 { font-weight: 400; font-size: 28px; letter-spacing: -.03em; margin: 64px 0 16px; }
+  .votes { border-top: 1px solid var(--line); }
+  .vote { display: grid; grid-template-columns: 150px repeat(var(--n, 3), 64px) 170px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; align-items: baseline; }
+  .vote.head { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .vote .when { color: var(--mute); font-size: 12px; }
+  .vote .c { color: var(--paper); }
+  .vote .c:empty::before { content: "—"; color: var(--mute); }
+  .empty { color: var(--mute); margin-top: 40px; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .votes { overflow-x: auto; }
+    .vote { min-width: 860px; }
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .gate input { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <img src="assets/img/crackwits-logo.png" alt="CRACKWITS">
+    <a href="/">Back to the deck</a>
+  </header>
+  <p class="eyebrow" id="eyebrow">Website directions</p>
+  <h1>Ratings</h1>
+  <p class="sub" id="sub">Private to Crackwits.</p>
+
+  <form class="gate" id="gate" hidden>
+    <input type="password" id="key" placeholder="Results key" autocomplete="off" aria-label="Results key">
+    <button type="submit">Show results</button>
+  </form>
+  <p class="err" id="err" hidden></p>
+  <div id="out"></div>
+</div>
+
+<script>
+(function () {
+  let DIRS = [];   // [id, numeral, name], from deck.json
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const keyFromHash = decodeURIComponent(location.hash.slice(1));
+  let key = keyFromHash || (() => { try { return sessionStorage.getItem('deck-results-key') || ''; } catch (e) { return ''; } })();
+
+  async function load() {
+    $('#err').hidden = true;
+    const res = await fetch('/api/results', { headers: { 'x-results-key': key }, cache: 'no-store' });
+    if (res.status === 401) { showGate(key ? 'That key didn’t work.' : ''); return; }
+    if (!res.ok) { showGate(`Couldn’t load results (error ${res.status}).`); return; }
+    try { sessionStorage.setItem('deck-results-key', key); } catch (e) {}
+    $('#gate').hidden = true;
+    render((await res.json()).votes);
+  }
+
+  function showGate(msg) {
+    $('#gate').hidden = false;
+    if (msg) { $('#err').textContent = msg; $('#err').hidden = false; }
+    $('#key').focus();
+  }
+
+  function render(votes) {
+    $('#sub').textContent = `${votes.length} ${votes.length === 1 ? 'vote' : 'votes'} so far. Private to Crackwits.`;
+    if (!votes.length) { $('#out').innerHTML = '<p class="empty">No votes yet. They appear here as soon as someone sends their ratings from the “Your pick” slide.</p>'; return; }
+
+    const stats = DIRS.map(([d, n, name]) => {
+      const rs = votes.map(v => v.ratings[d]).filter(Boolean);
+      const avg = rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0;
+      const dist = [5, 4, 3, 2, 1].map(s => rs.filter(r => r === s).length);
+      const favs = votes.filter(v => v.favourite === d).length;
+      return { d, n, name, avg, count: rs.length, dist, favs };
+    });
+    const topAvg = Math.max(...stats.map(s => s.avg));
+    const maxDist = Math.max(1, ...stats.flatMap(s => s.dist));
+
+    $('#out').style.setProperty('--n', DIRS.length);
+    $('#out').innerHTML = `
+      <div class="grid">
+        ${stats.map(s => `
+          <div class="card${s.avg && s.avg === topAvg ? ' is-top' : ''}">
+            <span class="n">${s.n}</span>
+            <h2>${s.name}</h2>
+            <div class="avg">${s.count ? s.avg.toFixed(1) : '—'}<small>/ 5</small></div>
+            <span class="meta">${s.count} ${s.count === 1 ? 'rating' : 'ratings'}</span>
+            <div class="dist">${s.dist.map((c, i) => `<div><span>${5 - i}</span><span class="bar"><i style="width:${(c / maxDist) * 100}%"></i></span><span>${c}</span></div>`).join('')}</div>
+            <div class="fav"><span class="meta">Favourite</span><b>${s.favs}</b></div>
+          </div>`).join('')}
+      </div>
+      <h3>Every vote</h3>
+      <div class="votes">
+        <div class="vote head"><span>Sent</span>${DIRS.map(([, n]) => `<span>${n}</span>`).join('')}<span>Favourite</span><span>Comment</span></div>
+        ${votes.map(v => `
+          <div class="vote">
+            <span class="when">${new Date(v.updatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+            ${DIRS.map(([d]) => `<span>${v.ratings[d] || '—'}</span>`).join('')}
+            <span>${v.favourite ? esc(DIRS.find(x => x[0] === v.favourite)[2]) : '—'}</span>
+            <span class="c">${esc(v.comment || '')}</span>
+          </div>`).join('')}
+      </div>`;
+  }
+
+  async function config() {
+    const deck = await (await fetch('deck.json', { cache: 'no-store' })).json();
+    DIRS = deck.directions.map(d => [d.id, d.numeral, d.name]);
+    $('#eyebrow').textContent = `${deck.client} × Crackwits — Website directions`;
+    document.title = `${deck.client} Direction Ratings`;
+  }
+
+  $('#gate').addEventListener('submit', e => { e.preventDefault(); key = $('#key').value.trim(); load(); });
+  config().then(() => { if (key) load(); else showGate(); });
+})();
+</script>
+</body>
+</html>

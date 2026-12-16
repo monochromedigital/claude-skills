@@ -1,0 +1,8 @@
+{
+  "client": "{{CLIENT}}",
+  "directions": [
+    { "id": "d1", "numeral": "I", "name": "{{DIRECTION_I_NAME}}" },
+    { "id": "d2", "numeral": "II", "name": "{{DIRECTION_II_NAME}}" },
+    { "id": "d3", "numeral": "III", "name": "{{DIRECTION_III_NAME}}" }
+  ]
+}

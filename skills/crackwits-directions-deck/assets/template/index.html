@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{CLIENT}} · Website Directions · Crackwits</title>
+<meta name="description" content="{{N_WORD}} website directions for {{CLIENT}}, presented by Crackwits.">
+<meta name="robots" content="noindex, nofollow">
+<!-- deck-id keys this deck's saved ratings in the browser; use the project name -->
+<meta name="deck-id" content="{{PROJECT_NAME}}">
+<link rel="icon" href="assets/img/crackwits-emblem.gif">
+<link rel="preload" href="assets/fonts/URWGeometricRegular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="css/deck.css?v={{VERSION}}">
+</head>
+<body class="is-loading">
+
+<!-- Crackwits greeting preloader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-greeting" id="loaderGreeting"></div>
+</div>
+
+<!-- Background field: the client-specific metaphor (see js/field-*.js) -->
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+
+<header class="chrome">
+  <a class="chrome-logo" href="#cover" aria-label="Crackwits — back to cover">
+    <img src="assets/img/crackwits-logo.png" alt="CRACKWITS" width="168" height="32">
+  </a>
+  <div class="chrome-counter" aria-live="polite">
+    <b id="cNum">I</b><span class="sep">|</span><span id="cTotal">I</span>
+    <span class="chrome-label" id="cLabel">Cover</span>
+  </div>
+  <div class="chrome-actions">
+    <span class="chrome-client">{{CLIENT}}</span>
+    <button class="icon-btn" id="fsBtn" type="button" aria-label="Toggle full screen">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Marker rail: one stop per slide, labelled by data-marker -->
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+<main class="deck" id="deck">
+
+  <!--
+    Every slide carries:
+      data-theme   dark | paper
+      data-label   the counter label
+      data-marker  the rail label, read in the background's metaphor (a distance, an altitude, a depth…)
+      data-level   the number the background field animates to (its meaning depends on the field script)
+    Direction slides also carry data-shots="dN" (the screenshot prefix and rating id) and data-url.
+  -->
+
+  <!-- COVER -->
+  <section class="slide" id="cover" data-theme="dark" data-label="Cover" data-marker="{{MARKER_1}}" data-level="{{LEVEL_1}}">
+    <div class="wrap cover">
+      <p class="eyebrow reveal">Website directions <span class="dash"></span> {{MONTH_YEAR}}</p>
+      <h1 class="display">
+        <span class="ln"><span>{{COVER_LINE_1}}</span></span>
+        <span class="ln"><span><img class="display-logo" src="assets/img/client-wordmark-white.png" alt="{{CLIENT}}" width="{{LOGO_W}}" height="{{LOGO_H}}"></span></span>
+        <span class="ln"><span>{{COVER_LINE_3}}</span></span>
+      </h1>
+      <p class="lede reveal">{{COVER_LEDE}}</p>
+      <div class="cover-foot reveal">
+        <button class="pill pill--solid" type="button" data-go="next">Begin <span class="arr">→</span></button>
+        <span class="keys"><kbd>→</kbd><kbd>space</kbd><kbd>scroll</kbd></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER: Crackwits standard text, keep verbatim -->
+  <section class="slide" id="disclaimer" data-theme="paper" data-label="Disclaimer" data-marker="{{MARKER_2}}" data-level="{{LEVEL_2}}">
+    <div class="wrap">
+      <p class="eyebrow reveal">Before we begin</p>
+      <h2 class="title">
+        <span class="ln"><span>Disclaimer.</span></span>
+      </h2>
+      <div class="legal reveal">
+        <p>This site contains material in which we, CRACKWITS™ and our other acknowledged clients / groups / agencies hold copyright and all intellectual property rights. The site is for illustration purposes only and no license to use our work is given to you. You must not reproduce this site or any information, designs or concepts contained within it in any way.</p>
+        <p>This site contains material which is used for concept and visual / illustrative purposes only. It may contain work in which rights are held by third parties. You warrant you will not make any of the information, designs or concepts on this site in any manner without our express permission in writing, and if you agree to indemnify us against any loss, damages, costs or expenses arising from any claim that you have breached this warranty.</p>
+        <p><strong>Kindly note that CRACKWITS</strong>™<strong> needs to keep its own intellectual property.</strong></p>
+        <p>The copyright of these concepts, designs and ideas remain property of CRACKWITS™. The site and its interfaces are for the client’s use solely in connection with the project once approved. It is mutually agreed that the site and its interfaces will not be used by the Client, the Project, or others, in whole or in part, for any other project. If the client uses any of the above mentioned items and/ or ideas without the written permission of CRACKWITS™, this action will lead to a copyright fee of 85% of the complete proposal.</p>
+        <p>We deliver concept schematic, detailed design specifications, material selection guideline and visualizations. We do not deliver printed material nor produced film unless agreed upon for specific&nbsp;cases.</p>
+        <p>These terms and conditions are in effect upon receipt of this proposal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE BRIEF -->
+  <section class="slide" id="brief" data-theme="paper" data-label="The brief" data-marker="{{MARKER_3}}" data-level="{{LEVEL_3}}">
+    <div class="wrap split">
+      <div class="col">
+        <p class="eyebrow reveal">Step I <span class="dash"></span> The brief</p>
+        <h2 class="title">
+          <span class="ln"><span>{{BRIEF_TITLE_1}}</span></span>
+          <span class="ln"><span>{{BRIEF_TITLE_2}}</span></span>
+        </h2>
+        <p class="lede reveal">{{BRIEF_LEDE}}</p>
+        <div class="stats reveal">
+          <!-- four chips; every figure must come from a source the client gave us -->
+          <div class="stat"><b>{{STAT_1}}</b><span>{{STAT_1_LABEL}}</span></div>
+          <div class="stat"><b>{{STAT_2}}</b><span>{{STAT_2_LABEL}}</span></div>
+          <div class="stat"><b>{{STAT_3}}</b><span>{{STAT_3_LABEL}}</span></div>
+          <div class="stat"><b>{{STAT_4}}</b><span>{{STAT_4_LABEL}}</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <p class="eyebrow eyebrow--muted reveal">What the site has to do</p>
+        <ol class="goals reveal">
+          <li><b>{{GOAL_1}}</b><span>{{GOAL_1_DETAIL}}</span></li>
+          <li><b>{{GOAL_2}}</b><span>{{GOAL_2_DETAIL}}</span></li>
+          <li><b>{{GOAL_3}}</b><span>{{GOAL_3_DETAIL}}</span></li>
+          <li><b>{{GOAL_4}}</b><span>{{GOAL_4_DETAIL}}</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE (optional): only when the source deck has personas. Delete the section otherwise, and renumber the Steps. -->
+  <section class="slide" id="audience" data-theme="paper" data-label="Who it’s for" data-marker="{{MARKER_4}}" data-level="{{LEVEL_4}}">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow reveal">Step II <span class="dash"></span> Who it’s for</p>
+          <h2 class="title">
+            <span class="ln"><span>{{AUDIENCE_TITLE_1}}</span></span>
+            <span class="ln"><span>{{AUDIENCE_TITLE_2}}</span></span>
+          </h2>
+        </div>
+        <p class="lede lede--side reveal">{{AUDIENCE_LEDE}}</p>
+      </div>
+      <div class="people reveal">
+        <div class="people-col">
+          <p class="eyebrow eyebrow--muted">{{GROUP_A}} <span class="dash"></span> {{GROUP_A_TAG}}</p>
+          <ul>
+            <!-- one row per persona: name, role, the one thing they need from the site -->
+            <li><b>{{NAME}}</b><span>{{ROLE}}</span><em>{{NEED}}</em></li>
+          </ul>
+        </div>
+        <div class="people-col">
+          <p class="eyebrow eyebrow--muted">{{GROUP_B}} <span class="dash"></span> {{GROUP_B_TAG}}</p>
+          <ul>
+            <li><b>{{NAME}}</b><span>{{ROLE}}</span><em>{{NEED}}</em></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTIONS OVERVIEW -->
+  <section class="slide" id="directions" data-theme="dark" data-label="{{N_WORD}} directions" data-marker="{{MARKER_5}}" data-level="{{LEVEL_5}}">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow reveal">Step III <span class="dash"></span> {{N_WORD}} directions</p>
+          <h2 class="title">
+            <span class="ln"><span>{{OVERVIEW_TITLE_1}}</span></span>
+            <span class="ln"><span>{{OVERVIEW_TITLE_2}}</span></span>
+          </h2>
+        </div>
+        <p class="lede lede--side reveal">Each direction is a working website, not a mock-up. Open any of them to try it, or step through them one by one.</p>
+      </div>
+      <div class="dir-grid reveal">
+        <!-- one card per direction; the .alt image shows on hover -->
+        <a class="dir-card" href="#d1">
+          <figure><img src="assets/shots/d1-desktop-1.jpg" alt="Direction I home screen" loading="lazy"><img class="alt" src="assets/shots/d1-desktop-2.jpg" alt="" loading="lazy"></figure>
+          <span class="n">I</span><b>{{DIRECTION_I_NAME}}</b><span class="s">{{DIRECTION_I_STYLE}}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTION I — duplicate this section for each direction (d1, d2, d3, …) -->
+  <section class="slide dir" id="d1" data-theme="dark" data-label="Direction I" data-marker="{{MARKER_6}}" data-level="{{LEVEL_6}}"
+    data-shots="d1" data-url="{{DIRECTION_I_URL}}">
+    <div class="wrap dir-layout">
+      <div class="dir-copy">
+        <p class="eyebrow reveal">Direction I <span class="dash"></span> {{DIRECTION_I_NAME}}</p>
+        <h2 class="title">
+          <span class="ln"><span>{{DIRECTION_I_TITLE_1}}</span></span>
+          <span class="ln"><span>{{DIRECTION_I_TITLE_2}}</span></span>
+        </h2>
+        <p class="style-line reveal">{{DIRECTION_I_STYLE}}</p>
+        <p class="lede reveal">{{DIRECTION_I_LEDE}}</p>
+        <ul class="points reveal">
+          <!-- three points, each naming something a visitor can actually see on the live site -->
+          <li>{{POINT}}</li>
+          <li>{{POINT}}</li>
+          <li>{{POINT}}</li>
+        </ul>
+        <div class="tags reveal"><span>{{TAG}}</span><span>{{TAG}}</span><span>{{TAG}}</span></div>
+        <div class="rate reveal" data-dir="d1"></div>
+        <div class="actions reveal">
+          <a class="pill pill--solid" href="{{DIRECTION_I_URL}}" target="_blank" rel="noopener">Open live site <span class="arr">↗</span></a>
+        </div>
+      </div>
+      <div class="dir-stage reveal"></div>
+    </div>
+  </section>
+
+  <!-- SIDE BY SIDE -->
+  <section class="slide" id="compare" data-theme="dark" data-label="Side by side" data-marker="{{MARKER_9}}" data-level="{{LEVEL_9}}">
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <p class="eyebrow reveal">Step IV <span class="dash"></span> Side by side</p>
+          <h2 class="title">
+            <span class="ln"><span>{{COMPARE_TITLE_1}}</span></span>
+            <span class="ln"><span>different feeling.</span></span>
+          </h2>
+        </div>
+        <p class="lede lede--side reveal">{{COMPARE_LEDE}}</p>
+      </div>
+      <div class="compare reveal" role="table" aria-label="Directions compared">
+        <!-- one column per direction, in every row -->
+        <div class="c-row c-head" role="row">
+          <span role="columnheader"></span>
+          <a role="columnheader" href="#d1"><i>I</i>{{DIRECTION_I_NAME}}</a>
+        </div>
+        <div class="c-row" role="row">
+          <span role="rowheader">Feels</span>
+          <span role="cell">{{FEELS}}</span>
+        </div>
+        <div class="c-row" role="row">
+          <span role="rowheader">Structure</span>
+          <span role="cell">{{STRUCTURE}}</span>
+        </div>
+        <div class="c-row" role="row">
+          <span role="rowheader">Signature moment</span>
+          <span role="cell">{{MOMENT}}</span>
+        </div>
+        <div class="c-row" role="row">
+          <span role="rowheader">Choose it if {{CLIENT_SHORT}} wants to…</span>
+          <span role="cell">{{CHOOSE_IF}}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUR PICK -->
+  <section class="slide" id="vote" data-theme="paper" data-label="Your pick" data-marker="{{MARKER_10}}" data-level="{{LEVEL_10}}">
+    <div class="wrap split split--vote">
+      <div class="col">
+        <p class="eyebrow reveal">Step V <span class="dash"></span> Your pick</p>
+        <h2 class="title">
+          <span class="ln"><span>Which one</span></span>
+          <span class="ln"><span>feels like {{CLIENT_SHORT}}?</span></span>
+        </h2>
+        <p class="lede reveal">Score each direction, choose a favourite and tell us why. Your answers are anonymous, and you can change them and send again at any time.</p>
+        <div class="recap reveal" role="group" aria-label="Your ratings">
+          <!-- one row per direction -->
+          <div class="recap-row"><a href="#d1"><i>I</i>{{DIRECTION_I_NAME}}</a><div class="rate rate--sm" data-dir="d1"></div></div>
+        </div>
+      </div>
+      <form class="col vote-form reveal" id="voteForm" novalidate>
+        <fieldset class="fav">
+          <legend class="eyebrow eyebrow--muted">Your favourite</legend>
+          <!-- one option per direction -->
+          <label><input type="radio" name="favourite" value="d1"><span><i>I</i>{{DIRECTION_I_NAME}}</span></label>
+        </fieldset>
+        <label class="eyebrow eyebrow--muted" for="voteComment">Why? <span class="opt">Optional</span></label>
+        <textarea id="voteComment" name="comment" rows="3" maxlength="1000" placeholder="What made it stand out, or what you’d borrow from the others"></textarea>
+        <div class="vote-actions">
+          <button class="pill pill--solid" type="submit" id="voteSend">Send my ratings <span class="arr">→</span></button>
+          <p class="vote-status" id="voteStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- NEXT STEPS -->
+  <section class="slide" id="next" data-theme="dark" data-label="Next steps" data-marker="{{MARKER_11}}" data-level="{{LEVEL_11}}">
+    <div class="wrap">
+      <p class="eyebrow reveal">Next steps</p>
+      <h2 class="display display--md">
+        <span class="ln"><span>{{CLOSING_1}}</span></span>
+        <span class="ln"><span>{{CLOSING_2}}</span></span>
+      </h2>
+      <ol class="timeline reveal">
+        <li><i></i><span class="when">I</span><b>Choose</b><span>One direction, or a mix of the best parts.</span></li>
+        <li><i></i><span class="when">II</span><b>Refine</b><span>{{REFINE_DETAIL}}</span></li>
+        <li><i></i><span class="when">III</span><b>Pave</b><span>{{PAVE_DETAIL}}</span></li>
+        <li><i></i><span class="when">IV</span><b>Launch</b><span>Testing on every screen size, analytics, and go&nbsp;live.</span></li>
+      </ol>
+      <footer class="closing reveal">
+        <div class="closing-mark" role="img" aria-label="CRACKWITS"></div>
+        <div class="sign-off">
+          <span class="motto">Works. Words. Wonders.</span>
+          <span class="legal-line">
+            <span class="muted">CRACKWITS<sup>™</sup> {{YEAR}} - 2020. All rights reserved.</span>
+            <a href="https://crackwits.com/privacy" target="_blank" rel="noopener">Privacy</a>
+            <a href="https://crackwits.com/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<p class="copyright">CRACKWITS<sup>™</sup> {{YEAR}} - 2020. All rights reserved.</p>
+<div class="hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> navigate</div>
+<div class="pager">
+  <button class="icon-btn" type="button" data-go="prev" aria-label="Previous slide">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="icon-btn" type="button" data-go="next" aria-label="Next slide">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<!-- Lightbox for full-size screenshots -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
+  <button class="icon-btn lightbox-close" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img alt="">
+</div>
+
+<!-- keep only the field script the deck uses (or a new one written to the same window.Field interface) -->
+<script src="js/{{FIELD_SCRIPT}}?v={{VERSION}}"></script>
+<script src="js/deck.js?v={{VERSION}}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "{{PROJECT_NAME}}",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo \"Static deck, nothing to build\"",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

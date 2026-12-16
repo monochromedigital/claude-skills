@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+__pycache__/
+.venv/
+venv/
+*.pyc
+.env
+.env.local
+ms-playwright/
