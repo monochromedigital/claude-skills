@@ -1,0 +1,11 @@
+{
+  "name": "monochrome",
+  "owner": { "name": "Monochrome Digital" },
+  "plugins": [
+    {
+      "name": "monochrome-skills",
+      "source": "./",
+      "description": "Monochrome Digital's private skill library (142 skills)."
+    }
+  ]
+}

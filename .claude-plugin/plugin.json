@@ -1,0 +1,7 @@
+{
+  "name": "monochrome-skills",
+  "version": "1.0.0",
+  "description": "Monochrome Digital's private skill library: design, animation, SEO, marketing, Shopify and studio workflows.",
+  "author": { "name": "Monochrome Digital" },
+  "skills": "./skills/"
+}

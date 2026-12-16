@@ -20,7 +20,7 @@ metadata:
 Discover candidates before reporting a sitemap missing:
 
 ```bash
-"$HOME/.claude/skills/seo/bin/claude-seo" run sitemap_discovery.py <url> --json
+"${CLAUDE_SKILL_DIR}/../seo/bin/claude-seo" run sitemap_discovery.py <url> --json
 ```
 
 The helper reads every bounded `Sitemap:` declaration in robots.txt, validates

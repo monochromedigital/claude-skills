@@ -7,3 +7,4 @@ venv/
 .env
 .env.local
 ms-playwright/
+runtime-state.json
